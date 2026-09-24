@@ -1,0 +1,70 @@
+{
+  "name": "video-skills-hub",
+  "targetInstallDir": "~/.gemini/config/skills",
+  "excluded": ["kling-ai", "kling-ai-generate-video", "kling-ai-generate-image"],
+  "stacks": {
+    "remotion": {
+      "runtime": "node>=22",
+      "browser": "chromium (bundled by remotion or hyperframes)",
+      "systemDeps": ["ffmpeg", "git", "curl", "yt-dlp", "fonts-inter", "fonts-jetbrains-mono", "fonts-noto-color-emoji"]
+    },
+    "video-explainer": {
+      "setupScript": "skills/video-explainer/scripts/setup.sh",
+      "voiceFlag": "--voice",
+      "hyperframesVersion": "0.9.79",
+      "voiceStack": ["kokoro-onnx", "soundfile", "parakeet"],
+      "optionalEnvTemplate": "config/video-explainer.env.example",
+      "optionalEnvFile": "~/.config/video-explainer/.env",
+      "optionalEnvKeys": ["GEMINI_API_KEY"]
+    },
+    "system-design-explainer": {
+      "pythonVenv": "~/.venvs/video-explainer-sysdesign",
+      "pipPackages": ["manim", "diagrams", "edge-tts"],
+      "systemDeps": ["ffmpeg", "graphviz", "libcairo2-dev", "libpango1.0-dev", "pkg-config", "python3-dev"],
+      "optionalLatexDeps": ["texlive-latex-base", "texlive-fonts-recommended", "texlive-latex-extra", "dvipng"]
+    }
+  },
+  "skills": [
+    { "name": "video-explainer", "group": "pipelines", "source": "bundled", "stack": "video-explainer" },
+    { "name": "explainer-video", "group": "pipelines", "version": "0.1.0", "source": "bundled", "stack": "remotion" },
+    { "name": "system-design-explainer", "group": "pipelines", "source": "bundled", "stack": "system-design-explainer" },
+    { "name": "repo-launch-video", "group": "pipelines", "version": "0.1.0", "source": "bundled", "stack": "remotion" },
+    { "name": "wrapped-video", "group": "pipelines", "version": "0.1.0", "source": "bundled", "stack": "remotion" },
+    { "name": "diagram-animation", "group": "techniques", "version": "0.1.0", "source": "bundled", "stack": "web-or-remotion" },
+    { "name": "isometric-animation", "group": "techniques", "version": "0.1.0", "source": "bundled", "stack": "web-or-remotion" },
+    { "name": "whiteboard-animation", "group": "techniques", "version": "0.1.0", "source": "bundled", "stack": "web-or-remotion" },
+    { "name": "remotion-motion-graphics", "group": "craft", "source": "bundled", "stack": "remotion" },
+    { "name": "remotion-best-practices", "group": "remotion-official", "version": "4.0.551", "source": "upstream", "repo": "remotion-dev/skills", "stack": "remotion" },
+    { "name": "remotion-captions", "group": "remotion-official", "version": "4.0.551", "source": "upstream", "repo": "remotion-dev/skills", "stack": "remotion" },
+    { "name": "remotion-create", "group": "remotion-official", "version": "4.0.551", "source": "upstream", "repo": "remotion-dev/skills", "stack": "remotion" },
+    { "name": "remotion-docs", "group": "remotion-official", "version": "4.0.551", "source": "upstream", "repo": "remotion-dev/skills", "stack": "remotion" },
+    { "name": "remotion-elements", "group": "remotion-official", "version": "4.0.551", "source": "upstream", "repo": "remotion-dev/skills", "stack": "remotion" },
+    { "name": "remotion-interactivity", "group": "remotion-official", "version": "4.0.551", "source": "upstream", "repo": "remotion-dev/skills", "stack": "remotion" },
+    { "name": "remotion-license", "group": "remotion-official", "version": "4.0.551", "source": "upstream", "repo": "remotion-dev/skills", "stack": "remotion" },
+    { "name": "remotion-maps", "group": "remotion-official", "version": "4.0.551", "source": "upstream", "repo": "remotion-dev/skills", "stack": "remotion" },
+    { "name": "remotion-markup", "group": "remotion-official", "version": "4.0.551", "source": "upstream", "repo": "remotion-dev/skills", "stack": "remotion" },
+    { "name": "remotion-multimedia", "group": "remotion-official", "version": "4.0.551", "source": "upstream", "repo": "remotion-dev/skills", "stack": "remotion" },
+    { "name": "remotion-render", "group": "remotion-official", "version": "4.0.551", "source": "upstream", "repo": "remotion-dev/skills", "stack": "remotion" },
+    { "name": "remotion-saas", "group": "remotion-official", "version": "4.0.551", "source": "upstream", "repo": "remotion-dev/skills", "stack": "remotion" },
+    { "name": "remotion-studio", "group": "remotion-official", "version": "4.0.551", "source": "upstream", "repo": "remotion-dev/skills", "stack": "remotion" },
+    { "name": "remotion-upgrade", "group": "remotion-official", "version": "4.0.551", "source": "upstream", "repo": "remotion-dev/skills", "stack": "remotion" },
+    { "name": "threejs-animation", "group": "threejs-3d", "source": "bundled", "stack": "threejs-or-remotion" },
+    { "name": "threejs-asset-pipeline", "group": "threejs-3d", "source": "bundled", "stack": "threejs-or-remotion" },
+    { "name": "threejs-audio", "group": "threejs-3d", "source": "bundled", "stack": "threejs-or-remotion" },
+    { "name": "threejs-exporters", "group": "threejs-3d", "source": "bundled", "stack": "threejs-or-remotion" },
+    { "name": "threejs-fundamentals", "group": "threejs-3d", "source": "bundled", "stack": "threejs-or-remotion" },
+    { "name": "threejs-geometry", "group": "threejs-3d", "source": "bundled", "stack": "threejs-or-remotion" },
+    { "name": "threejs-interaction", "group": "threejs-3d", "source": "bundled", "stack": "threejs-or-remotion" },
+    { "name": "threejs-labels", "group": "threejs-3d", "source": "bundled", "stack": "threejs-or-remotion" },
+    { "name": "threejs-lighting", "group": "threejs-3d", "source": "bundled", "stack": "threejs-or-remotion" },
+    { "name": "threejs-loaders", "group": "threejs-3d", "source": "bundled", "stack": "threejs-or-remotion" },
+    { "name": "threejs-materials", "group": "threejs-3d", "source": "bundled", "stack": "threejs-or-remotion" },
+    { "name": "threejs-performance", "group": "threejs-3d", "source": "bundled", "stack": "threejs-or-remotion" },
+    { "name": "threejs-physics", "group": "threejs-3d", "source": "bundled", "stack": "threejs-or-remotion" },
+    { "name": "threejs-postprocessing", "group": "threejs-3d", "source": "bundled", "stack": "threejs-or-remotion" },
+    { "name": "threejs-react-three-fiber", "group": "threejs-3d", "source": "bundled", "stack": "threejs-or-remotion" },
+    { "name": "threejs-shaders", "group": "threejs-3d", "source": "bundled", "stack": "threejs-or-remotion" },
+    { "name": "threejs-textures", "group": "threejs-3d", "source": "bundled", "stack": "threejs-or-remotion" },
+    { "name": "threejs-webxr", "group": "threejs-3d", "source": "bundled", "stack": "threejs-or-remotion" }
+  ]
+}
